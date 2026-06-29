@@ -8,7 +8,7 @@ The goal is not to build another chatbot or basic RAG demo. Flow360 is designed 
 
 - Team/project name: Flow360
 - Repository owner: kprashanth01
-- Submission repository: https://github.com/kprashanth01/flow360-demo.git
+- Submission repository: https://github.com/kprashanth01/flow360-demo
 - Demo domain: Healthcare staffing operations for Northstar Health Network
 
 ## Submission Deliverables
@@ -152,7 +152,7 @@ flow360/
         app/page.tsx
         globals.css
       components/
-        flow-dashboard.tsx
+        operator-dashboard.tsx
       lib/
         api.ts
         pending-source-samples.ts
@@ -186,7 +186,7 @@ For hackathon demo recording, Flow360 can also run with fallback behavior when S
 ## 1. Clone The Repository
 
 ```powershell
-git clone https://github.com/kprashanth01/flow360-demo.git
+git clone https://github.com/kprashanth01/flow360-demo
 cd flow360-demo
 ```
 
