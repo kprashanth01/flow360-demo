@@ -15,8 +15,6 @@ The goal is not to build another chatbot or basic RAG demo. Flow360 is designed 
 
 - `README.md`: project overview, setup instructions, repository link, and notes
 - `Architecture.md`: high-level architecture and key design decisions
-- `docs/demo_script.md`: 5-minute demo script
-- `docs/architecture_walkthrough.md`: 5-minute architecture walkthrough
 
 ## What This Project Solves
 
@@ -157,7 +155,7 @@ flow360/
         flow-dashboard.tsx
       lib/
         api.ts
-        demo-data.ts
+        pending-source-samples.ts
         types.ts
     package.json
     .env.example
@@ -168,12 +166,7 @@ flow360/
       002_schema.sql
       003_vector_search.sql
 
-  data/
-    mock_docs/
-
   docs/
-    architecture_walkthrough.md
-    demo_script.md
     setup.md
 ```
 
@@ -226,7 +219,7 @@ supabase/sql/002_schema.sql
 supabase/sql/003_vector_search.sql
 ```
 
-These scripts enable pgvector, create the platform tables, and add vector search RPCs. Demo source material is included separately under `data/mock_docs/`.
+These scripts enable pgvector, create the platform tables, and add vector search RPCs.
 
 ## 4. Configure Backend Environment
 
@@ -318,40 +311,12 @@ Open:
 http://localhost:3000
 ```
 
-## 8. Optional: Seed Demo Documents Through API
-
-After Supabase and the backend are running, call:
-
-```powershell
-Invoke-WebRequest -Method POST http://127.0.0.1:8000/ingest/demo -UseBasicParsing
-```
-
-This ingests the mock enterprise documents and creates retrieval chunks.
-
-## Demo Flow
-
-Use this flow for the hackathon video:
-
-1. Open `http://localhost:3000`.
-2. Show the premium Flow360 landing page.
-3. Click `Get Started`.
-4. In the dashboard, show Northstar Health Network metrics.
-5. Click `Run Planner`.
-6. Show the agent trace.
-7. Open a top recommendation.
-8. Explain confidence, rationale, owner, due date, and supporting evidence.
-9. Approve or reject the action.
-10. Open the memory view and show that feedback becomes persistent memory.
-11. Use Ask Memory to ask what the account manager should remember before acting.
-
 ## Backend Endpoints
 
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /health` | Backend, Groq, and Supabase status |
-| `GET /demo/state` | Dashboard demo state |
 | `POST /ingest/text` | Ingest pasted text |
-| `POST /ingest/demo` | Ingest bundled mock documents |
 | `POST /ingest/upload` | Upload and index files |
 | `POST /agent/run` | Run the planner-led workflow |
 | `GET /agent/runs/{run_id}` | Fetch a saved agent run |
@@ -359,24 +324,6 @@ Use this flow for the hackathon video:
 | `POST /recommendations/{id}/review` | Approve or reject a recommendation |
 | `GET /memory/{entity_type}/{entity_id}` | Fetch memory cards |
 | `POST /memory/query` | Ask questions over persistent memory |
-
-## Mock Data
-
-The project includes fictional documents under `data/mock_docs/`:
-
-- Client meeting transcript
-- CRM account history
-- Candidate shortlist
-- Staffing escalation playbook
-- Credentialing checklist
-- CFO email thread
-- Renewal risk notes
-- Rate card policy
-- Stakeholder map
-- SLA incident notes
-- Competitor intelligence
-
-No real customer data is used.
 
 ## Verification Commands
 
@@ -438,8 +385,6 @@ Then restart `npm run dev`.
 ## Documentation
 
 - [Architecture](Architecture.md)
-- [Architecture walkthrough](docs/architecture_walkthrough.md)
-- [Demo script](docs/demo_script.md)
 - [Setup guide](docs/setup.md)
 
 ## Security Notes
@@ -451,7 +396,6 @@ Then restart `npm run dev`.
 
 ## Additional Notes
 
-- The demo data is fictional and is safe to include in the public repository.
 - Dependency folders such as `node_modules/`, `.venv/`, `.next/`, caches, and build outputs are excluded through `.gitignore`.
 - The app supports both live service mode and fallback demo behavior for reliable hackathon recording.
 - Run the setup commands from a fresh clone before the final demo to verify the repository is self-contained.

@@ -30,8 +30,6 @@ Open Supabase SQL editor and run:
 2. `supabase/sql/002_schema.sql`
 3. `supabase/sql/003_vector_search.sql`
 
-Demo source material is available under `data/mock_docs/` and can be copied into the Source Data screens during a walkthrough.
-
 ## 3. Frontend
 
 ```powershell
@@ -43,6 +41,6 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## 4. Demo Visuals
+## 4. Landing Page Visuals
 
 The landing page uses original CSS scene layers and a coded dashboard preview inspired by the provided premium AI SaaS reference. No reference screenshot is required at runtime.
