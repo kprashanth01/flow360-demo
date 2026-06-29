@@ -29,9 +29,8 @@ Open Supabase SQL editor and run:
 1. `supabase/sql/001_extensions.sql`
 2. `supabase/sql/002_schema.sql`
 3. `supabase/sql/003_vector_search.sql`
-4. `supabase/sql/004_seed_data.sql`
 
-After the backend starts, call `POST /ingest/demo` once from Swagger or the frontend upload flow to create vector chunks from the mock documents.
+Demo source material is available under `data/mock_docs/` and can be copied into the Source Data screens during a walkthrough.
 
 ## 3. Frontend
 

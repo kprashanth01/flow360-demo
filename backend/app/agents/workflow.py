@@ -398,7 +398,6 @@ Learning rule: this planner run, its evidence, recommendations, review status, a
         text = f"{state.get('objective', '')}\n{state.get('interaction', '')}"
         candidates = re.findall(r"\b[A-Z][A-Za-z0-9]*(?:[A-Z][A-Za-z0-9]*)?\b", text)
         stopwords = {
-            "ApexCloud",
             "Flow360",
             "Prevent",
             "Decide",

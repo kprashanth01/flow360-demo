@@ -15,7 +15,6 @@ The goal is not to build another chatbot or basic RAG demo. Flow360 is designed 
 
 - `README.md`: project overview, setup instructions, repository link, and notes
 - `Architecture.md`: high-level architecture and key design decisions
-- `FEATURES.md`: detailed feature list
 - `docs/demo_script.md`: 5-minute demo script
 - `docs/architecture_walkthrough.md`: 5-minute architecture walkthrough
 
@@ -65,7 +64,7 @@ The MVP focuses on a fictional healthcare and IT staffing account:
 - Ask Memory assistant over persistent account memory
 - Demo fallback mode if Supabase or Groq is not configured
 
-See the full feature breakdown in [FEATURES.md](FEATURES.md).
+The main feature breakdown is included below, with architecture details in [Architecture.md](Architecture.md).
 
 ## Architecture
 
@@ -168,7 +167,6 @@ flow360/
       001_extensions.sql
       002_schema.sql
       003_vector_search.sql
-      004_seed_data.sql
 
   data/
     mock_docs/
@@ -176,7 +174,6 @@ flow360/
   docs/
     architecture_walkthrough.md
     demo_script.md
-    flow360-explainer.html
     setup.md
 ```
 
@@ -227,10 +224,9 @@ Create a Supabase project, open the SQL editor, and run these scripts in order:
 supabase/sql/001_extensions.sql
 supabase/sql/002_schema.sql
 supabase/sql/003_vector_search.sql
-supabase/sql/004_seed_data.sql
 ```
 
-These scripts enable pgvector, create the platform tables, add vector search RPCs, and seed demo data.
+These scripts enable pgvector, create the platform tables, and add vector search RPCs. Demo source material is included separately under `data/mock_docs/`.
 
 ## 4. Configure Backend Environment
 
@@ -441,7 +437,7 @@ Then restart `npm run dev`.
 
 ## Documentation
 
-- [Full HTML explainer](docs/flow360-explainer.html)
+- [Architecture](Architecture.md)
 - [Architecture walkthrough](docs/architecture_walkthrough.md)
 - [Demo script](docs/demo_script.md)
 - [Setup guide](docs/setup.md)
