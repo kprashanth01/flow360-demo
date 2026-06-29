@@ -1,0 +1,29 @@
+%% 17.2 Platform Requirement To Implementation
+flowchart LR
+  PDF["Problem Statement"]
+  Req1["Ingest interactions"]
+  Req2["Retrieve enterprise knowledge"]
+  Req3["Analyze risks/opportunities"]
+  Req4["Recommend actions"]
+  Req5["Explain evidence/confidence"]
+  Req6["Human-in-the-loop"]
+  Req7["Memory"]
+  Req8["Reusable agents"]
+
+  Impl1["/ingest/* + ingestion node"]
+  Impl2["PlatformStore + pgvector RPC"]
+  Impl3["_analysis_node"]
+  Impl4["_recommendation_node"]
+  Impl5["Evidence + confidence fields"]
+  Impl6["Approve/Reject review route"]
+  Impl7["memory_cards + feedback memory"]
+  Impl8["Flow360Workflow nodes"]
+
+  PDF --> Req1 --> Impl1
+  PDF --> Req2 --> Impl2
+  PDF --> Req3 --> Impl3
+  PDF --> Req4 --> Impl4
+  PDF --> Req5 --> Impl5
+  PDF --> Req6 --> Impl6
+  PDF --> Req7 --> Impl7
+  PDF --> Req8 --> Impl8

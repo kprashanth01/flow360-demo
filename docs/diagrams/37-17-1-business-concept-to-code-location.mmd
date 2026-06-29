@@ -1,0 +1,23 @@
+%% 17.1 Business Concept To Code Location
+flowchart TD
+  Business["Business problem: decide next best action"]
+  Interaction["Customer interaction"]
+  EnterpriseContext["Enterprise context"]
+  Reasoning["Business reasoning"]
+  Recommendation["Next best action"]
+  Review["Human review"]
+  Memory["Persistent memory"]
+
+  InteractionFile["frontend dashboard textarea<br/>backend ingest_text"]
+  ContextFile["data/mock_docs<br/>documents + document_chunks"]
+  ReasoningFile["workflow._analysis_node<br/>groq_client.complete_json"]
+  RecommendationFile["workflow._recommendation_node<br/>models.Recommendation"]
+  ReviewFile["handleReview<br/>store.review_recommendation"]
+  MemoryFile["memory_cards<br/>store._write_feedback_memory"]
+
+  Business --> Interaction --> InteractionFile
+  Business --> EnterpriseContext --> ContextFile
+  Business --> Reasoning --> ReasoningFile
+  Business --> Recommendation --> RecommendationFile
+  Business --> Review --> ReviewFile
+  Business --> Memory --> MemoryFile

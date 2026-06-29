@@ -1,0 +1,23 @@
+%% 12.2 Live Mode vs Demo-Fallback Mode
+flowchart TD
+  Request["Backend request"]
+  SupabaseConfigured{"Supabase configured?"}
+  GroqConfigured{"Groq configured?"}
+  OllamaAvailable{"Ollama available?"}
+
+  LiveStore["Use Supabase store"]
+  MemoryStore["Use in-memory store"]
+  LiveLLM["Use Groq LLM"]
+  FallbackLLM["Use fallback analysis/recommendations"]
+  LiveEmb["Use Ollama embeddings"]
+  HashEmb["Use hash embeddings"]
+
+  Request --> SupabaseConfigured
+  SupabaseConfigured -->|yes| LiveStore
+  SupabaseConfigured -->|no| MemoryStore
+  Request --> GroqConfigured
+  GroqConfigured -->|yes| LiveLLM
+  GroqConfigured -->|no| FallbackLLM
+  Request --> OllamaAvailable
+  OllamaAvailable -->|yes| LiveEmb
+  OllamaAvailable -->|no| HashEmb

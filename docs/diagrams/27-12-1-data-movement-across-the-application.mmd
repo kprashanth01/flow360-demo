@@ -1,0 +1,55 @@
+%% 12.1 Data Movement Across The Application
+flowchart LR
+  subgraph Sources["Data Sources"]
+    Meeting["Meeting notes"]
+    CRM["CRM account history"]
+    Emails["Emails"]
+    Candidates["Candidate shortlists"]
+    Policies["Playbooks and policies"]
+    Feedback["Human review feedback"]
+  end
+
+  subgraph Intake["Intake"]
+    TextIngest["/ingest/text"]
+    Upload["/ingest/upload"]
+    DemoIngest["/ingest/demo"]
+    PlannerIngest["/agent/run ingestion node"]
+  end
+
+  subgraph Processing["Processing"]
+    Extract["Extract text"]
+    Chunk["Chunk text"]
+    Embed["Embed chunks"]
+    Retrieve["Retrieve evidence"]
+    Reason["LLM reasoning"]
+    Normalize["Normalize recommendations"]
+  end
+
+  subgraph Storage["Storage"]
+    Docs["documents"]
+    Chunks["document_chunks"]
+    Runs["agent_runs"]
+    Recs["recommendations"]
+    Memory["memory_cards"]
+  end
+
+  subgraph UI["UI Outputs"]
+    Inbox["Recommendation inbox"]
+    Detail["Selected action detail"]
+    Evidence["Evidence panel"]
+    Trace["Agent trace"]
+    MemoryGraph["Memory graph"]
+  end
+
+  Sources --> Intake --> Extract --> Chunk --> Embed --> Docs
+  Embed --> Chunks
+  Chunks --> Retrieve
+  Docs --> Retrieve
+  Retrieve --> Reason --> Normalize --> Recs
+  Normalize --> Runs
+  Feedback --> Memory
+  Recs --> Inbox
+  Recs --> Detail
+  Retrieve --> Evidence
+  Runs --> Trace
+  Memory --> MemoryGraph

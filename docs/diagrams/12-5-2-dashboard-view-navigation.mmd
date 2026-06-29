@@ -1,0 +1,11 @@
+%% 5.2 Dashboard View Navigation
+stateDiagram-v2
+  [*] --> Command
+  Command --> Intake: click Intake nav
+  Command --> Memory: click Memory nav
+  Command --> Trace: click Trace nav
+  Intake --> Command: Run Planner completes
+  Intake --> Memory: click Memory nav
+  Memory --> Command: click Command nav
+  Memory --> Trace: click Trace nav
+  Trace --> Command: click Command nav

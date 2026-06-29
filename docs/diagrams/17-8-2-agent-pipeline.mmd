@@ -1,0 +1,12 @@
+%% 8.2 Agent Pipeline
+flowchart LR
+  Planner["Planner Agent<br/>selects workflow"]
+  Ingestion["Ingestion Agent<br/>stores interaction"]
+  Retrieval["Retrieval Agent<br/>finds evidence"]
+  Analyst["Business Analyst Agent<br/>risk + opportunity"]
+  Recommender["Recommendation Agent<br/>ranked next actions"]
+  Memory["Memory Agent<br/>prepares updates"]
+  Human["Human Review<br/>approve/reject"]
+  Feedback["Episodic Memory<br/>review feedback"]
+
+  Planner --> Ingestion --> Retrieval --> Analyst --> Recommender --> Memory --> Human --> Feedback

@@ -1,0 +1,22 @@
+%% 11.1 Current Local Development Deployment
+flowchart TD
+  subgraph DeveloperMachine["Developer Machine"]
+    Browser["Browser: http://localhost:3000"]
+    NextDev["Next.js dev server: npm run dev"]
+    Uvicorn["FastAPI Uvicorn: port 8000"]
+    Ollama["Ollama local: port 11434"]
+    EnvFiles["frontend/.env.local + backend/.env"]
+  end
+
+  subgraph Cloud["Cloud Services"]
+    Groq["Groq API"]
+    Supabase["Supabase project"]
+  end
+
+  Browser --> NextDev
+  NextDev --> Uvicorn
+  Uvicorn --> Ollama
+  Uvicorn --> Groq
+  Uvicorn --> Supabase
+  EnvFiles --> NextDev
+  EnvFiles --> Uvicorn

@@ -1,0 +1,38 @@
+%% 10.1 Run Planner Sequence
+sequenceDiagram
+  autonumber
+  actor User
+  participant Dashboard as FlowDashboard
+  participant API as api.ts
+  participant Route as POST /agent/run
+  participant Workflow as Flow360Workflow
+  participant Store as PlatformStore
+  participant Retriever as EnterpriseRetriever
+  participant Groq as GroqRouter
+
+  User->>Dashboard: Click Run Planner
+  Dashboard->>Dashboard: setIsRunning(true)
+  Dashboard->>API: runPlanner(interaction)
+  API->>Route: POST /agent/run
+  Route->>Workflow: run(payload)
+  Workflow->>Workflow: _planner_node()
+  Workflow->>Store: ingest_text()
+  Store-->>Workflow: IngestResponse
+  Workflow->>Retriever: search(query)
+  Retriever->>Store: retrieve_context(query)
+  Store-->>Retriever: Evidence[]
+  Retriever-->>Workflow: Evidence[]
+  Workflow->>Groq: complete_json(analysis)
+  Groq-->>Workflow: analysis dict or fallback
+  Workflow->>Groq: complete_json(recommendations)
+  Groq-->>Workflow: recommendations JSON or fallback
+  Workflow->>Workflow: _select_evidence()
+  Workflow->>Store: save_run()
+  Workflow->>Store: save_recommendations()
+  Workflow-->>Route: AgentRunResult
+  Route-->>API: JSON
+  API-->>Dashboard: AgentRunResult
+  Dashboard->>Dashboard: setRun(result)
+  Dashboard->>Dashboard: setSelected(top recommendation)
+  Dashboard->>Dashboard: setActiveView(command)
+  Dashboard->>Dashboard: render recommendations

@@ -1,0 +1,29 @@
+%% 10.2 Upload Document Sequence
+sequenceDiagram
+  autonumber
+  actor User
+  participant Dashboard as FlowDashboard
+  participant API as uploadDocument()
+  participant Route as POST /ingest/upload
+  participant Extract as _extract_text()
+  participant Store as PlatformStore
+  participant Chunk as chunk_text()
+  participant Embed as EmbeddingService
+  participant DB as Supabase or Memory
+
+  User->>Dashboard: Choose file
+  Dashboard->>API: uploadDocument(file)
+  API->>Route: multipart/form-data
+  Route->>Extract: extract text from PDF/DOCX/plain text
+  Extract-->>Route: text
+  Route->>Store: ingest_text(account, filename, text)
+  Store->>Chunk: chunk_text(text)
+  Chunk-->>Store: chunks
+  Store->>Embed: embed(each chunk)
+  Embed-->>Store: vectors
+  Store->>DB: upsert document + chunks or store in memory
+  DB-->>Store: success
+  Store-->>Route: IngestResponse
+  Route-->>API: JSON
+  API-->>Dashboard: chunks_created
+  Dashboard->>Dashboard: setUploadStatus("N chunks indexed")

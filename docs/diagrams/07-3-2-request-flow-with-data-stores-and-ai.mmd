@@ -1,0 +1,35 @@
+%% 3.2 Request Flow With Data Stores And AI
+sequenceDiagram
+  autonumber
+  actor User
+  participant UI as FlowDashboard
+  participant API as frontend/src/lib/api.ts
+  participant FastAPI as backend/app/main.py
+  participant Workflow as Flow360Workflow
+  participant Store as PlatformStore
+  participant Ollama as Ollama Embeddings
+  participant Supabase as Supabase pgvector
+  participant Groq as Groq LLM
+
+  User->>UI: Click Run Planner
+  UI->>API: runPlanner(interaction)
+  API->>FastAPI: POST /agent/run
+  FastAPI->>Workflow: run(AgentRunRequest)
+  Workflow->>Store: ingest_text(interaction)
+  Store->>Ollama: embed(chunks)
+  Ollama-->>Store: vectors
+  Store->>Supabase: upsert documents + chunks
+  Workflow->>Store: retrieve_context(query)
+  Store->>Ollama: embed(query)
+  Store->>Supabase: match_document_chunks(vector)
+  Supabase-->>Store: matching chunks
+  Store-->>Workflow: Evidence[]
+  Workflow->>Groq: complete_json(analysis prompt)
+  Groq-->>Workflow: analysis JSON
+  Workflow->>Groq: complete_json(recommendation prompt)
+  Groq-->>Workflow: recommendation JSON
+  Workflow->>Store: save_run + save_recommendations
+  Workflow-->>FastAPI: AgentRunResult
+  FastAPI-->>API: JSON response
+  API-->>UI: AgentRunResult
+  UI->>UI: setRun, setSelected, render

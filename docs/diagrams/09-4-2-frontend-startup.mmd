@@ -1,0 +1,17 @@
+%% 4.2 Frontend Startup
+flowchart TD
+  Cmd["npm run dev"]
+  Next["Next.js dev server starts"]
+  Routes["App Router discovers routes"]
+  Layout["Load src/app/layout.tsx"]
+  Landing["Render / landing page"]
+  AppRoute["Navigate to /app"]
+  Dashboard["Render FlowDashboard client component"]
+  InitialState["Initialize React useState from fallbackDashboardState"]
+  Effect["useEffect calls getDashboardState()"]
+  Backend["GET /demo/state"]
+  Merge["Merge backend data with fallback data"]
+  Ready["Dashboard ready"]
+
+  Cmd --> Next --> Routes --> Layout --> Landing
+  Landing --> AppRoute --> Dashboard --> InitialState --> Effect --> Backend --> Merge --> Ready

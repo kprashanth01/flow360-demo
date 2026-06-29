@@ -1,0 +1,45 @@
+%% 5.1 Frontend Component Interaction
+flowchart TD
+  AppPage["src/app/app/page.tsx"]
+  FlowDashboard["FlowDashboard"]
+
+  subgraph State["React State In FlowDashboard"]
+    StateDashboard["state: DashboardState"]
+    StateRun["run: AgentRunResult | null"]
+    StateSelected["selected: Recommendation"]
+    StateInteraction["interaction: string"]
+    StateActive["activeView: command/intake/memory/trace"]
+    StateLoading["isRunning / isAskingMemory / uploadStatus"]
+  end
+
+  subgraph Helpers["Render Helpers"]
+    Command["commandView()"]
+    Intake["intakeView()"]
+    Memory["memoryView()"]
+    Trace["traceView()"]
+    Inbox["recommendationInbox()"]
+    Selected["selectedAction()"]
+    Flow["agentDecisionFlow()"]
+    Graph["memoryGraph()"]
+    Ask["memoryAskPanel()"]
+  end
+
+  subgraph API["API Functions"]
+    GetState["getDashboardState()"]
+    RunPlanner["runPlanner()"]
+    Review["reviewRecommendation()"]
+    Upload["uploadDocument()"]
+    AskMemory["askMemory()"]
+  end
+
+  AppPage --> FlowDashboard
+  FlowDashboard --> State
+  FlowDashboard --> Helpers
+  FlowDashboard --> API
+  Command --> Inbox
+  Command --> Selected
+  Command --> Flow
+  Memory --> Graph
+  Memory --> Ask
+  Intake --> RunPlanner
+  FlowDashboard --> GetState

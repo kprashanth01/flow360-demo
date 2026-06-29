@@ -1,0 +1,45 @@
+%% 2.2 Folder And File Explanation Map
+mindmap
+  root((Flow360))
+    Root Docs
+      README.md["Setup + architecture + endpoints"]
+      FEATURES.md["Feature list mapped to hackathon"]
+      ONBOARDING_GUIDE.md["Deep conceptual guide"]
+      RUN_PLANNER_REQUEST_TRACE.md["Detailed Run Planner trace"]
+      VISUAL_DOCUMENTATION.md["Diagram-heavy guide"]
+    backend
+      main.py["FastAPI app + routes"]
+      config.py["Environment settings"]
+      models.py["Pydantic request/response models"]
+      demo_data.py["Seed demo account/docs/memory"]
+      agents
+        workflow.py["Planner-led LangGraph workflow"]
+      services
+        store.py["Supabase/in-memory repository"]
+        retrieval.py["Retrieval facade"]
+        embeddings.py["Ollama/hash embeddings"]
+        groq_client.py["Groq LLM adapter"]
+        llamaindex_adapter.py["Chunking helper"]
+    frontend
+      app
+        layout.tsx["Root layout and metadata"]
+        page.tsx["Landing page"]
+        app/page.tsx["Dashboard route"]
+        globals.css["Global Tailwind + custom CSS"]
+      components
+        flow-dashboard.tsx["Main operator dashboard"]
+      lib
+        api.ts["Frontend API gateway"]
+        demo-data.ts["Frontend fallback state"]
+        types.ts["TypeScript data contracts"]
+    supabase
+      sql
+        extensions["pgvector + storage bucket"]
+        schema["Tables/indexes"]
+        vector_search["match_document_chunks RPC"]
+        seed_data["Demo seed rows"]
+    data
+      mock_docs["Mock enterprise knowledge sources"]
+    docs
+      screenshots["Generated UI screenshots"]
+      walkthroughs["Setup/demo/architecture docs"]

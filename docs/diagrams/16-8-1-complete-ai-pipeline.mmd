@@ -1,0 +1,28 @@
+%% 8.1 Complete AI Pipeline
+flowchart TD
+  Input["Input: interaction text, uploaded files, demo docs"]
+  Extract["Text extraction: PDF/DOCX/plain text"]
+  Chunk["Chunking: LlamaIndex SentenceSplitter or local overlap splitter"]
+  Embed["Embeddings: Ollama nomic-embed-text or deterministic hash fallback"]
+  Store["Store chunks: Supabase document_chunks or in-memory chunks"]
+  Query["Planner query: objective + interaction"]
+  QueryEmbed["Embed query"]
+  Retrieve["Retrieve context: pgvector RPC or keyword fallback"]
+  Evidence["Evidence objects: source id, title, type, snippet, relevance"]
+  AnalysisPrompt["Analysis prompt: risks, opportunities, missing info, decision points"]
+  ReasoningModel["Groq reasoning model"]
+  AnalysisJSON["Structured analysis JSON"]
+  RecPrompt["Recommendation prompt: ranked actions with evidence indexes"]
+  RecJSON["Structured recommendation JSON"]
+  Normalize["Normalize priority, confidence, evidence mapping"]
+  Output["Recommendation[] with rationale, confidence, evidence, owner, due date"]
+
+  Input --> Extract --> Chunk --> Embed --> Store
+  Query --> QueryEmbed --> Retrieve
+  Store --> Retrieve
+  Retrieve --> Evidence
+  Evidence --> AnalysisPrompt
+  AnalysisPrompt --> ReasoningModel --> AnalysisJSON
+  AnalysisJSON --> RecPrompt
+  Evidence --> RecPrompt
+  RecPrompt --> ReasoningModel --> RecJSON --> Normalize --> Output

@@ -1,0 +1,26 @@
+%% 10.4 Ask Memory Sequence
+sequenceDiagram
+  autonumber
+  actor User
+  participant Dashboard as FlowDashboard
+  participant API as askMemory()
+  participant Route as POST /memory/query
+  participant Store as PlatformStore
+  participant LLM as GroqRouter
+
+  User->>Dashboard: Ask memory question
+  Dashboard->>API: askMemory(question)
+  API->>Route: POST /memory/query
+  Route->>Store: get_memory(entity)
+  Store-->>Route: MemoryCard[]
+  Route->>Store: retrieve_context(question)
+  Store-->>Route: Evidence[]
+  alt Groq enabled
+    Route->>LLM: complete(memory answer prompt)
+    LLM-->>Route: answer text
+  else Groq unavailable
+    Route->>Route: build fallback answer
+  end
+  Route-->>API: MemoryQueryResponse
+  API-->>Dashboard: answer + confidence + sources
+  Dashboard->>Dashboard: render Memory Answer

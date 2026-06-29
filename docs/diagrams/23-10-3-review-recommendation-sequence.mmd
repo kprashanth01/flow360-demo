@@ -1,0 +1,23 @@
+%% 10.3 Review Recommendation Sequence
+sequenceDiagram
+  autonumber
+  actor User
+  participant Dashboard as FlowDashboard
+  participant API as reviewRecommendation()
+  participant Route as POST /recommendations/{id}/review
+  participant Store as PlatformStore
+  participant DB as Supabase or Memory
+
+  User->>Dashboard: Click Approve or Reject
+  Dashboard->>API: reviewRecommendation(id, decision)
+  API->>Route: POST decision + reviewer + notes
+  Route->>Store: review_recommendation()
+  Store->>Store: update recommendation status
+  Store->>DB: update recommendations table
+  Store->>DB: insert recommendation_feedback
+  Store->>Store: _write_feedback_memory()
+  Store->>DB: upsert memory_cards
+  Store-->>Route: review record
+  Route-->>API: JSON
+  API-->>Dashboard: success or fallback
+  Dashboard->>Dashboard: update selected/status/memory state

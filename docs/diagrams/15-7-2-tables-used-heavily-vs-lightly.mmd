@@ -1,0 +1,28 @@
+%% 7.2 Tables Used Heavily vs Lightly
+flowchart LR
+  subgraph HeavilyUsed["Heavily used by current code"]
+    Documents["documents"]
+    Chunks["document_chunks"]
+    Runs["agent_runs"]
+    Recs["recommendations"]
+    Feedback["recommendation_feedback"]
+    Memory["memory_cards"]
+  end
+
+  subgraph SeededButLight["Seeded / platform-ready, lightly used"]
+    Accounts["accounts"]
+    Contacts["contacts"]
+    Reqs["job_reqs"]
+    Candidates["candidates"]
+    Rules["business_rules"]
+    Interactions["interactions"]
+  end
+
+  Documents --> Chunks
+  Runs --> Recs
+  Recs --> Feedback
+  Feedback --> Memory
+  Accounts -. future richer queries .-> Contacts
+  Accounts -. future richer queries .-> Reqs
+  Reqs -. future richer matching .-> Candidates
+  Rules -. future policy engine .-> Recs

@@ -1,0 +1,30 @@
+%% 14.3 External Dependency Graph
+flowchart LR
+  Backend["Backend"]
+  Frontend["Frontend"]
+
+  subgraph PythonDeps["Python Dependencies"]
+    FastAPI["fastapi"]
+    Uvicorn["uvicorn"]
+    Pydantic["pydantic"]
+    SupabasePy["supabase"]
+    GroqPy["groq"]
+    LangGraph["langgraph"]
+    LlamaIndex["llama-index"]
+    HTTPX["httpx"]
+    PyPDF["pypdf"]
+    Docx["docx2txt"]
+  end
+
+  subgraph NodeDeps["Node Dependencies"]
+    Next["next"]
+    React["react"]
+    Tailwind["tailwindcss"]
+    Lucide["lucide-react"]
+    Recharts["recharts"]
+    TypeScript["typescript"]
+    ESLint["eslint"]
+  end
+
+  Backend --> PythonDeps
+  Frontend --> NodeDeps

@@ -1,0 +1,24 @@
+%% 11.2 Production Deployment Option
+flowchart TD
+  Users["Users"]
+  CDN["Vercel / CDN"]
+  Frontend["Next.js Frontend"]
+  APIHost["Backend Host: Render/Fly/AWS/GCP/Azure"]
+  Worker["Optional background ingestion worker"]
+  Supabase["Supabase Postgres + pgvector + Storage"]
+  Groq["Groq LLM API"]
+  Embeddings["Embedding service: Ollama server or hosted embeddings"]
+  Logs["Logging + metrics + tracing"]
+  Secrets["Secret manager / environment variables"]
+
+  Users --> CDN --> Frontend
+  Frontend --> APIHost
+  APIHost --> Supabase
+  APIHost --> Groq
+  APIHost --> Embeddings
+  APIHost --> Logs
+  APIHost --> Secrets
+  Worker --> Supabase
+  Worker --> Embeddings
+  Worker --> Logs
+  Secrets --> Worker
